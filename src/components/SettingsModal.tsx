@@ -25,6 +25,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
   const [focusInput, setFocusInput] = useState<string>(String(settings.focusMinutes));
   const [shortBreakInput, setShortBreakInput] = useState<string>(String(settings.shortBreakMinutes));
   const [longBreakInput, setLongBreakInput] = useState<string>(String(settings.longBreakMinutes));
+  const [feedbackText, setFeedbackText] = useState<string>('');
   const isMatteBlack = theme === 'matte-black';
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
@@ -479,34 +480,43 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
               <h4 className="text-xs font-bold uppercase tracking-wider">Feedback & Support</h4>
             </div>
 
-            <div className="space-y-2 text-xs">
-              <a
-                href="mailto:sarahmariamsunil15@gmail.com?subject=Phokus%20Review%20%2F%20Suggestions"
-                className={`flex items-center justify-between p-2.5 rounded-2xl border transition-all ${
-                  isMatteBlack
-                    ? 'bg-white/[0.04] border-neutral-700/80 hover:bg-white/10 text-neutral-100'
-                    : isDark
-                      ? 'bg-white/[0.04] border-pink-500/25 hover:bg-white/10 text-pink-100'
-                      : isCleanGreen
-                        ? 'bg-emerald-50/70 border-emerald-300/70 hover:bg-emerald-100/80 text-emerald-950'
-                        : 'bg-pink-50/70 border-pink-200 hover:bg-pink-100/80 text-pink-950'
-                }`}
-              >
-                <div className="flex items-center space-x-2.5 min-w-0">
-                  <div
-                    className={`p-1.5 rounded-xl shrink-0 ${
-                      isDark ? 'bg-pink-500/20 text-pink-300' : isCleanGreen ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-600'
+            <div className="space-y-2.5 text-xs">
+              <div className="space-y-2">
+                <textarea
+                  rows={3}
+                  value={feedbackText}
+                  onChange={(e) => setFeedbackText(e.target.value)}
+                  placeholder="Leave a review or suggest changes (optional)..."
+                  aria-label="Leave a review or suggest changes"
+                  className={`w-full rounded-2xl border p-2.5 text-xs resize-none outline-none transition-colors ${
+                    isMatteBlack
+                      ? 'bg-white/[0.04] border-neutral-700/80 focus:border-neutral-400 text-neutral-100 placeholder:text-neutral-500'
+                      : isDark
+                        ? 'bg-white/[0.04] border-pink-500/25 focus:border-pink-400 text-pink-100 placeholder:text-pink-200/40'
+                        : isCleanGreen
+                          ? 'bg-emerald-50/70 border-emerald-300/70 focus:border-emerald-500 text-emerald-950 placeholder:text-emerald-800/50'
+                          : 'bg-pink-50/70 border-pink-200 focus:border-pink-400 text-pink-950 placeholder:text-pink-900/40'
+                  }`}
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] opacity-70 truncate">sarahmariamsunil15@gmail.com</span>
+                  <a
+                    href={`mailto:sarahmariamsunil15@gmail.com?subject=${encodeURIComponent('Phokus Review / Suggestions')}${
+                      feedbackText.trim() ? `&body=${encodeURIComponent(feedbackText.trim())}` : ''
+                    }`}
+                    className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                      isMatteBlack
+                        ? 'bg-white text-black hover:bg-neutral-200'
+                        : isCleanGreen
+                          ? 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-[0_0_10px_rgba(45,90,39,0.25)]'
+                          : 'bg-pink-600 hover:bg-pink-500 text-white shadow-[0_0_10px_rgba(244,63,94,0.3)]'
                     }`}
                   >
                     <Mail size={14} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-semibold leading-tight">Leave a review / suggest changes</div>
-                    <div className="text-[11px] opacity-70 truncate">sarahmariamsunil15@gmail.com</div>
-                  </div>
+                    <span>Email me!</span>
+                  </a>
                 </div>
-                <ExternalLink size={14} className="opacity-60 shrink-0 ml-2" aria-hidden="true" />
-              </a>
+              </div>
 
               <a
                 href="https://github.com/merelyacryptid/phokus"
