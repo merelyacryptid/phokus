@@ -154,65 +154,76 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
   const activeThemeOption = THEME_OPTIONS.find(t => t.id === theme) || THEME_OPTIONS[0];
 
   return (
-    <footer className="w-full flex items-center justify-between px-6 md:px-12 py-6 select-none z-10 transition-colors duration-500">
+    <footer className="w-full flex flex-wrap items-center justify-center sm:justify-between gap-2.5 px-3 sm:px-6 md:px-12 py-3 sm:py-6 select-none z-10 transition-colors duration-500">
       {/* Bottom Left Controls (Tasks drawer & Ambient audio) */}
-      <div className="flex items-center space-x-2 sm:space-x-3">
+      <div className="flex items-center gap-1.5 sm:gap-3">
         {/* Tasks Toggle */}
         <button
+          type="button"
           data-tour="tasks-drawer-toggle"
           onClick={onToggleTasks}
           title="Toggle Tasks (To-Do List)"
-          className={`relative p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
+          className={`relative p-2.5 sm:p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
-          <ListTodo size={20} className="stroke-[2.2]" />
+          <span className="sr-only">Open tasks drawer</span>
+          <ListTodo size={20} aria-hidden="true" className="stroke-[2.2]" />
           {taskCount > 0 && (
-            <span className={`absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${
-              isMatteBlack ? 'bg-white text-black shadow-md' : isCleanGreen ? 'bg-emerald-700 text-white shadow-[0_0_8px_rgba(45,90,39,0.5)]' : 'bg-pink-600 text-white shadow-[0_0_8px_rgba(244,63,94,0.5)]'
-            }`}>
+            <span
+              className={`absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${
+                isMatteBlack ? 'bg-white text-black shadow-md' : isCleanGreen ? 'bg-emerald-700 text-white shadow-[0_0_8px_rgba(45,90,39,0.5)]' : 'bg-pink-600 text-white shadow-[0_0_8px_rgba(244,63,94,0.5)]'
+              }`}
+            >
               {taskCount}
+              <span className="sr-only"> active tasks</span>
             </span>
           )}
         </button>
 
         {/* Ambient Sounds Toggle */}
         <button
+          type="button"
           onClick={onToggleAmbient}
           title="Ambient Nature & Focus Audio"
-          className={`p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
+          aria-label="Open focus audio and ambient sounds"
+          className={`p-2.5 sm:p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
-          <Headphones size={20} className="stroke-[2.2]" />
+          <Headphones size={20} aria-hidden="true" className="stroke-[2.2]" />
         </button>
 
         {/* Bored? Games & Quizzes */}
         <button
+          type="button"
           onClick={onOpenBored}
           title="Bored? Play mini-games & fun quizzes"
-          className={`flex items-center space-x-1.5 px-3 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer active:scale-95 ${btnClass}`}
+          aria-label="Bored? Open brain break games and quizzes"
+          className={`flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer active:scale-95 ${btnClass}`}
         >
-          <Gamepad2 size={18} className="stroke-[2.2] shrink-0" />
+          <Gamepad2 size={18} aria-hidden="true" className="stroke-[2.2] shrink-0" />
           <span className="font-semibold text-xs">bored?</span>
         </button>
 
         {/* User Guide / How to Use Walkthrough */}
         <button
+          type="button"
           onClick={onOpenGuide}
           title="How to Use (Getting Started Guide)"
-          aria-label="User Guide"
-          className={`flex items-center space-x-1.5 px-3 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer active:scale-95 ${btnClass}`}
+          aria-label="Open getting started user guide"
+          className={`flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer active:scale-95 ${btnClass}`}
         >
-          <HelpCircle size={18} className="stroke-[2.2] shrink-0" />
+          <HelpCircle size={18} aria-hidden="true" className="stroke-[2.2] shrink-0" />
           <span className="font-semibold text-xs hidden sm:inline">guide</span>
         </button>
       </div>
 
       {/* Bottom Right Controls (Streak pill, theme menu, profile, settings, fullscreen) */}
-      <div className="flex items-center space-x-2 sm:space-x-3">
+      <div className="flex items-center gap-1.5 sm:gap-3">
         {/* Streak & Carrot Graph Stats Pill */}
         <button
+          type="button"
           data-tour="stats-toggle"
           onClick={onOpenStats}
           title="Open Focus Statistics & Carrot Graph"
-          className={`flex items-center space-x-2 px-3 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+          className={`flex items-center space-x-1.5 sm:space-x-2 px-2.5 sm:px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
             isMatteBlack
               ? 'glass-btn-matte hover:text-neutral-200'
               : isCleanGreen
@@ -223,20 +234,22 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
           }`}
         >
           <div className="flex items-center space-x-1">
-            <Flame size={16} className="text-orange-400 stroke-[2.5]" />
+            <Flame size={16} aria-hidden="true" className="text-orange-400 stroke-[2.5]" />
             <span>{stats.streakDays}</span>
+            <span className="sr-only">day streak,</span>
           </div>
-          <span className="opacity-25">|</span>
+          <span aria-hidden="true" className="opacity-25">|</span>
           <div className={`flex items-center space-x-1 ${isMatteBlack ? 'text-white' : isCleanGreen ? 'text-emerald-800' : 'text-pink-500'}`}>
             <CarrotIcon size={14} level={3} />
             <span className="font-semibold text-xs hidden sm:inline">Stats</span>
+            <span className="sr-only sm:hidden">Stats</span>
           </div>
         </button>
 
         {/* Theme Selector Popover */}
         <div className="relative" ref={themeMenuRef} data-tour="theme-toggle">
           {isThemeMenuOpen && (
-            <div className="absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
+            <div className="absolute bottom-[calc(100%+12px)] right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-50 pointer-events-auto max-w-[calc(100vw-1.5rem)]">
               <div
                 role="dialog"
                 aria-label="Theme selector"
@@ -259,6 +272,8 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
                           type="button"
                           onClick={() => handleThemeOptionClick(t.id)}
                           title={t.name}
+                          aria-label={`Select ${t.name} theme`}
+                          aria-pressed={isSelected}
                           className={`p-2.5 rounded-xl transition-all duration-150 flex items-center justify-center active:scale-95 ${
                             isSelected
                               ? isMatteBlack
@@ -315,10 +330,13 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
 
           {/* Theme Trigger Button */}
           <button
+            type="button"
             onClick={() => setIsThemeMenuOpen(prev => !prev)}
             title={`Current Theme: ${activeThemeOption.name} (Click to change)`}
+            aria-label={`Change theme (current: ${activeThemeOption.name})`}
+            aria-haspopup="dialog"
             aria-expanded={isThemeMenuOpen}
-            className={`p-3 rounded-2xl transition-all duration-200 ${btnClass} ${
+            className={`p-2.5 sm:p-3 rounded-2xl transition-all duration-200 ${btnClass} ${
               isThemeMenuOpen
                 ? isMatteBlack
                   ? 'ring-2 ring-white/50 bg-neutral-800'
@@ -331,25 +349,27 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
             }`}
           >
             {theme === 'matte-black' ? (
-              <Contrast size={20} className="stroke-[2.2] text-white" />
+              <Contrast size={20} aria-hidden="true" className="stroke-[2.2] text-white" />
             ) : isCleanGreen ? (
-              <Leaf size={20} className="stroke-[2.2] text-emerald-700" />
+              <Leaf size={20} aria-hidden="true" className="stroke-[2.2] text-emerald-700" />
             ) : isDark ? (
-              <MoonStar size={20} className="stroke-[2.2] text-pink-300 drop-shadow-[0_0_6px_rgba(244,63,94,0.5)]" />
+              <MoonStar size={20} aria-hidden="true" className="stroke-[2.2] text-pink-300 drop-shadow-[0_0_6px_rgba(244,63,94,0.5)]" />
             ) : theme === 'light-aura' ? (
-              <Sparkles size={20} className="stroke-[2.2] text-pink-500" />
+              <Sparkles size={20} aria-hidden="true" className="stroke-[2.2] text-pink-500" />
             ) : (
-              <Sun size={20} className="stroke-[2.2] text-pink-700" />
+              <Sun size={20} aria-hidden="true" className="stroke-[2.2] text-pink-700" />
             )}
           </button>
         </div>
 
         {/* User Account / Profile */}
         <button
+          type="button"
           data-tour="auth-toggle"
           onClick={onOpenAuth}
           title={currentUser ? `Signed in as ${currentUser.name}` : "Sign in to sync focus stats"}
-          className={`flex items-center space-x-1.5 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 ${
+          aria-label={currentUser ? `Account profile: ${currentUser.name}` : "Sign in to sync focus stats"}
+          className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 ${
             currentUser
               ? isMatteBlack
                 ? 'bg-neutral-800 text-white border border-neutral-600 hover:bg-neutral-700 shadow-md'
@@ -361,7 +381,7 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
               : btnClass
           }`}
         >
-          <User size={18} className="stroke-[2.2]" />
+          <User size={18} aria-hidden="true" className="stroke-[2.2]" />
           <span className="hidden sm:inline max-w-[80px] truncate">
             {currentUser ? currentUser.name : 'Sign In'}
           </span>
@@ -369,24 +389,29 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
 
         {/* Settings Toggle */}
         <button
+          type="button"
           data-tour="settings-toggle"
           onClick={onOpenSettings}
           title="Preferences & Timer Durations"
-          className={`p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
+          aria-label="Open preferences and timer settings"
+          className={`p-2.5 sm:p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
-          <Settings size={20} className="stroke-[2.2]" />
+          <Settings size={20} aria-hidden="true" className="stroke-[2.2]" />
         </button>
 
         {/* Fullscreen Toggle */}
         <button
+          type="button"
           onClick={toggleFullscreen}
           title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-          className={`p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
+          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+          aria-pressed={isFullscreen}
+          className={`p-2.5 sm:p-3 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
           {isFullscreen ? (
-            <Minimize2 size={20} className="stroke-[2.2]" />
+            <Minimize2 size={20} aria-hidden="true" className="stroke-[2.2]" />
           ) : (
-            <Maximize2 size={20} className="stroke-[2.2]" />
+            <Maximize2 size={20} aria-hidden="true" className="stroke-[2.2]" />
           )}
         </button>
       </div>

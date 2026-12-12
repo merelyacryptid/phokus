@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { ThemeMode } from '../types';
 import { Headphones, CloudRain, Waves, Wind, Radio, Volume2, VolumeX, X, Square, Music, Play, ExternalLink } from 'lucide-react';
 import { soundEngine } from '../utils/audio';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface AmbientSoundModalProps {
   isOpen: boolean;
@@ -54,6 +55,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
   const isMatteBlack = theme === 'matte-black';
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
+  const dialogRef = useModalAccessibility(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -89,7 +91,12 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
       <div className="absolute inset-0" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl p-5 sm:p-6 shadow-2xl transition-all duration-300 ${
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ambient-modal-title"
+        tabIndex={-1}
+        className={`relative w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl p-4 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${
           isMatteBlack
             ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
             : isDark
@@ -107,22 +114,24 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
                 isDark ? 'bg-pink-600/20 text-pink-400 border border-pink-500/30' : isCleanGreen ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-600'
               }`}
             >
-              <Headphones size={20} />
+              <Headphones size={20} aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold">Focus Audio & Music</h3>
-              <p className={`text-xs ${isDark ? 'text-pink-300/60' : isCleanGreen ? 'text-emerald-900/60' : 'text-pink-900/60'}`}>
+              <h3 id="ambient-modal-title" className="text-base sm:text-lg font-bold">Focus Audio & Music</h3>
+              <p className={`text-xs ${isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 Ambient noise & curated study playlists
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close focus audio modal"
             className={`p-1.5 rounded-lg transition-colors ${
               isDark ? 'hover:bg-white/10 text-pink-200/70 hover:text-pink-100' : isCleanGreen ? 'hover:bg-emerald-100 text-emerald-800' : 'hover:bg-pink-100 text-pink-800'
             }`}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 

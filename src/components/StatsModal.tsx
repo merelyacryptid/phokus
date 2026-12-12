@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { UserStats, ThemeMode, UserProfile } from '../types';
 import { Flame, Clock, CheckCircle, Award, X, History, Pencil, Check } from 'lucide-react';
 import { CarrotContributionGraph } from './CarrotContributionGraph';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface StatsModalProps {
   isOpen: boolean;
@@ -29,6 +30,7 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
   const isDark = theme === 'dark-mesh' || isMatteBlack;
   const [isEditingStreak, setIsEditingStreak] = useState(false);
   const [streakInput, setStreakInput] = useState('');
+  const dialogRef = useModalAccessibility(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -48,7 +50,12 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
       <div className="absolute inset-0" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl p-6 shadow-2xl transition-all duration-300 select-none ${isMatteBlack
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="stats-modal-title"
+        tabIndex={-1}
+        className={`relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl p-4 sm:p-6 shadow-2xl transition-all duration-300 select-none outline-none ${isMatteBlack
             ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
             : isDark
               ? 'bg-[#140a12]/95 border border-pink-500/25 text-white shadow-2xl shadow-pink-950/60'
@@ -64,21 +71,23 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
               className={`p-2 rounded-xl ${isDark ? 'bg-orange-500/20 text-orange-400' : isCleanGreen ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-600'
                 }`}
             >
-              <Flame size={20} className="stroke-[2.5]" />
+              <Flame size={20} aria-hidden="true" className="stroke-[2.5]" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Focus Statistics</h3>
-              <p className={`text-xs ${isDark ? 'text-pink-300/60' : isCleanGreen ? 'text-emerald-900/60' : 'text-pink-900/60'}`}>
+              <h3 id="stats-modal-title" className="text-lg font-bold">Focus Statistics</h3>
+              <p className={`text-xs ${isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 {currentUser ? `Account: ${currentUser.name}` : 'Local Guest Session'}
               </p>
             </div>
           </div >
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close statistics modal"
             className={`p-1.5 rounded-lg transition-colors ${isDark ? 'hover:bg-white/10 text-pink-200/70 hover:text-pink-100' : isCleanGreen ? 'hover:bg-emerald-100 text-emerald-800' : 'hover:bg-pink-100 text-pink-800'
               }`}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div >
 
@@ -221,7 +230,7 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
                     >
                       <div className="flex items-center space-x-2 truncate">
                         <span className={`w-2 h-2 rounded-full ${item.mode === 'focus' ? (isCleanGreen ? 'bg-emerald-600' : 'bg-pink-500') : (isCleanGreen ? 'bg-pink-400' : 'bg-rose-400')}`} />
-                        <span className={`font-semibold capitalize ${isCleanGreen ? 'text-emerald-950' : 'text-pink-100'}`}>
+                        <span className={`font-semibold capitalize ${isDark ? 'text-pink-100' : isCleanGreen ? 'text-emerald-950' : 'text-pink-950'}`}>
                           {item.mode === 'shortBreak' ? 'Short Break' : item.mode === 'longBreak' ? 'Long Break' : 'Focus'}
                         </span>
                         {item.taskTitle && (

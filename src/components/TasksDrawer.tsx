@@ -27,6 +27,7 @@ import {
 } from '../utils/deadline';
 import { DeadlineFields } from './DeadlineFields';
 import confetti from 'canvas-confetti';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface TasksDrawerProps {
   isOpen: boolean;
@@ -84,6 +85,7 @@ const TasksDrawerInner: React.FC<Omit<TasksDrawerProps, 'isOpen'>> = ({
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
   const completedCount = useMemo(() => tasks.filter(t => t.completed).length, [tasks]);
+  const dialogRef = useModalAccessibility(true, onClose);
 
   // Periodically refresh current wall-clock time so deadlines flip green -> red automatically
   useEffect(() => {
@@ -218,8 +220,13 @@ const TasksDrawerInner: React.FC<Omit<TasksDrawerProps, 'isOpen'>> = ({
 
       {/* Main Card with Fixed Height & Solid Opaque Background */}
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tasks-drawer-title"
+        tabIndex={-1}
         data-tour="tasks-drawer-card"
-        className={`relative w-full max-w-md h-[600px] max-h-[90vh] flex flex-col rounded-3xl p-6 shadow-2xl transition-colors duration-200 ${isMatteBlack
+        className={`relative w-full max-w-md h-[600px] max-h-[90vh] flex flex-col rounded-3xl p-4 sm:p-6 shadow-2xl transition-colors duration-200 outline-none ${isMatteBlack
           ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
           : isDark
             ? 'bg-[#161420] border border-pink-500/30 text-white shadow-2xl shadow-black/90'
@@ -244,7 +251,7 @@ const TasksDrawerInner: React.FC<Omit<TasksDrawerProps, 'isOpen'>> = ({
               <ListTodo size={22} className="stroke-[2.5]" />
             </div>
             <div>
-              <h2 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : isCleanGreen ? 'text-emerald-950' : 'text-pink-950'}`}>Tasks</h2>
+              <h2 id="tasks-drawer-title" className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : isCleanGreen ? 'text-emerald-950' : 'text-pink-950'}`}>Tasks</h2>
               <p className={`text-xs font-medium ${isMatteBlack ? 'text-neutral-400' : isDark ? 'text-pink-300/80' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 {completedCount} of {tasks.length} completed
               </p>

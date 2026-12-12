@@ -8,6 +8,7 @@ import {
   RotateCcw,
   Search
 } from 'lucide-react';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface BoredModalProps {
   isOpen: boolean;
@@ -169,6 +170,7 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
   const isMatteBlack = theme === 'matte-black';
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
+  const dialogRef = useModalAccessibility(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -214,7 +216,12 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
       <div className="absolute inset-0" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl p-6 shadow-2xl transition-all duration-300 ${isMatteBlack
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bored-modal-title"
+        tabIndex={-1}
+        className={`relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl p-4 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${isMatteBlack
           ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
           : isDark
             ? 'bg-[#150f1d]/95 border border-pink-500/25 text-white shadow-2xl shadow-pink-950/60'
@@ -236,17 +243,19 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
                     : 'bg-pink-100 text-pink-600 border border-pink-200'
                 }`}
             >
-              <Gamepad2 size={22} className="stroke-[2.2]" />
+              <Gamepad2 size={22} aria-hidden="true" className="stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-xl font-bold leading-none">Bored? Brain Break Games</h3>
-              <p className={`text-xs mt-1 ${isMatteBlack ? 'text-neutral-400' : isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/60' : 'text-pink-900/60'}`}>
+              <h3 id="bored-modal-title" className="text-lg sm:text-xl font-bold leading-none">Bored? Brain Break Games</h3>
+              <p className={`text-xs mt-1 ${isMatteBlack ? 'text-neutral-400' : isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 Quick fun games & quizzes to relax between study sessions
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close brain break games modal"
             className={`p-2 rounded-xl transition-colors ${isMatteBlack
               ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
               : isDark
@@ -256,7 +265,7 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
                   : 'hover:bg-pink-100 text-pink-800'
               }`}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -329,11 +338,12 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
         {activeTab === 'games' && (
           <div className="flex-1 flex flex-col min-h-0 space-y-3">
             {/* Search and Category Filter */}
-            <div className="flex items-center space-x-2 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
               <div className="relative flex-1">
-                <Search size={14} className={`absolute left-3 top-2.5 ${isDark ? 'text-neutral-400' : isCleanGreen ? 'text-emerald-800/60' : 'text-neutral-500'}`} />
+                <Search size={14} aria-hidden="true" className={`absolute left-3 top-2.5 ${isDark ? 'text-neutral-400' : isCleanGreen ? 'text-emerald-800/60' : 'text-neutral-500'}`} />
                 <input
                   type="text"
+                  aria-label="Search brain break games"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search games (Wordle, Level Devil, 2048...)"

@@ -72,6 +72,7 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
     <div className="relative flex flex-col items-center select-none z-20">
       {/* Smooth Animated Speech Bubble */}
       <div
+        aria-live="polite"
         className={`absolute bottom-full mb-3 left-1/2 -translate-x-1/2 whitespace-nowrap transition-all duration-300 ease-out pointer-events-none z-30 ${
           isBubbleVisible
             ? 'opacity-100 scale-100 translate-y-0'
@@ -88,6 +89,7 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
           }`}
         >
           <span
+            aria-hidden="true"
             className={`w-1.5 h-1.5 rounded-full ${
               isMatteBlack ? 'bg-white animate-pulse' : isCleanGreen ? 'bg-emerald-600 animate-pulse' : 'bg-pink-500 animate-pulse'
             }`}
@@ -96,6 +98,7 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
 
           {/* Speech bubble tail pointer pointing down to character */}
           <div
+            aria-hidden="true"
             className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 ${
               isMatteBlack
                 ? 'bg-neutral-900 border-r border-b border-neutral-700'
@@ -108,13 +111,16 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
       </div>
 
       {/* Character Mascot - Stationary, completely still */}
-      <div
+      <button
+        type="button"
         onClick={handleClick}
         title={isMatteBlack ? "The Knight" : "Click me!"}
-        className="relative cursor-pointer select-none"
+        aria-label={isMatteBlack ? "The Knight mascot, click for a quote" : "Phokus bunny mascot, click for a quote"}
+        className="relative cursor-pointer select-none rounded-2xl focus-visible:outline-offset-4"
       >
         {/* Soft ambient aura glow behind character */}
         <div
+          aria-hidden="true"
           className={`absolute inset-0 rounded-full blur-xl -z-10 ${
             isMatteBlack
               ? 'bg-white/10'
@@ -131,6 +137,8 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
           <img
             src="/hollow-knight.png"
             alt="Hollow Knight"
+            width={80}
+            height={80}
             className="w-16 sm:w-20 h-auto drop-shadow-[0_4px_16px_rgba(255,255,255,0.12)] select-none pointer-events-none object-contain"
             draggable={false}
           />
@@ -139,6 +147,8 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
           <img
             src="/miffy-green.png"
             alt="Phokus Clean Green Bunny"
+            width={96}
+            height={96}
             className="w-20 sm:w-24 h-auto drop-shadow-md select-none pointer-events-none object-contain"
             draggable={false}
           />
@@ -147,11 +157,13 @@ export const BunnyMascot: React.FC<BunnyMascotProps> = React.memo(({
           <img
             src="/miffy.png"
             alt="Phokus Bunny"
+            width={96}
+            height={96}
             className="w-20 sm:w-24 h-auto drop-shadow-md select-none pointer-events-none object-contain"
             draggable={false}
           />
         )}
-      </div>
+      </button>
     </div>
   );
 });

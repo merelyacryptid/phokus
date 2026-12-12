@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { TimerSettings, ThemeMode } from '../types';
-import { Settings, Volume2, Clock, Palette, Sparkles, X, RotateCcw, VolumeX, Play } from 'lucide-react';
+import { Settings, Volume2, Clock, Palette, Sparkles, X, RotateCcw, VolumeX, Play, Heart, Mail, Star, ExternalLink } from 'lucide-react';
 import { soundEngine } from '../utils/audio';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
   const isMatteBlack = theme === 'matte-black';
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
+  const dialogRef = useModalAccessibility(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -84,7 +86,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
       <div className="absolute inset-0" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl p-6 shadow-2xl transition-all duration-300 ${
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
+        tabIndex={-1}
+        className={`relative w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl p-4 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${
           isMatteBlack
             ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
             : isDark
@@ -102,17 +109,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
                 isDark ? 'bg-pink-600/20 text-pink-400 border border-pink-500/30' : isCleanGreen ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-600'
               }`}
             >
-              <Settings size={20} />
+              <Settings size={20} aria-hidden="true" />
             </div>
-            <h3 className="text-lg font-bold">Preferences</h3>
+            <h3 id="settings-modal-title" className="text-lg font-bold">Preferences</h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close preferences modal"
             className={`p-1.5 rounded-lg transition-colors ${
               isDark ? 'hover:bg-white/10 text-pink-200/70 hover:text-pink-100' : isCleanGreen ? 'hover:bg-emerald-100 text-emerald-800' : 'hover:bg-pink-100 text-pink-800'
             }`}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -460,6 +469,74 @@ export const SettingsModal: React.FC<SettingsModalProps> = React.memo(({
                   className={`w-4 h-4 rounded cursor-pointer ${isCleanGreen ? 'accent-emerald-600' : 'accent-pink-500'}`}
                 />
               </div>
+            </div>
+          </div>
+
+          {/* Section: Feedback & GitHub */}
+          <div className={`space-y-3 pt-2 border-t ${isCleanGreen ? 'border-emerald-500/20' : 'border-pink-500/20'}`}>
+            <div className="flex items-center space-x-2">
+              <Heart size={16} className={isDark ? 'text-pink-400' : isCleanGreen ? 'text-emerald-700' : 'text-pink-600'} />
+              <h4 className="text-xs font-bold uppercase tracking-wider">Feedback & Support</h4>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <a
+                href="mailto:sarahmariamsunil15@gmail.com?subject=Phokus%20Review%20%2F%20Suggestions"
+                className={`flex items-center justify-between p-2.5 rounded-2xl border transition-all ${
+                  isMatteBlack
+                    ? 'bg-white/[0.04] border-neutral-700/80 hover:bg-white/10 text-neutral-100'
+                    : isDark
+                      ? 'bg-white/[0.04] border-pink-500/25 hover:bg-white/10 text-pink-100'
+                      : isCleanGreen
+                        ? 'bg-emerald-50/70 border-emerald-300/70 hover:bg-emerald-100/80 text-emerald-950'
+                        : 'bg-pink-50/70 border-pink-200 hover:bg-pink-100/80 text-pink-950'
+                }`}
+              >
+                <div className="flex items-center space-x-2.5 min-w-0">
+                  <div
+                    className={`p-1.5 rounded-xl shrink-0 ${
+                      isDark ? 'bg-pink-500/20 text-pink-300' : isCleanGreen ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-600'
+                    }`}
+                  >
+                    <Mail size={14} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold leading-tight">Leave a review / suggest changes</div>
+                    <div className="text-[11px] opacity-70 truncate">sarahmariamsunil15@gmail.com</div>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="opacity-60 shrink-0 ml-2" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://github.com/merelyacryptid/phokus"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center justify-between p-2.5 rounded-2xl border transition-all ${
+                  isMatteBlack
+                    ? 'bg-white/[0.04] border-neutral-700/80 hover:bg-white/10 text-neutral-100'
+                    : isDark
+                      ? 'bg-white/[0.04] border-pink-500/25 hover:bg-white/10 text-pink-100'
+                      : isCleanGreen
+                        ? 'bg-emerald-50/70 border-emerald-300/70 hover:bg-emerald-100/80 text-emerald-950'
+                        : 'bg-pink-50/70 border-pink-200 hover:bg-pink-100/80 text-pink-950'
+                }`}
+              >
+                <div className="flex items-center space-x-2.5 min-w-0">
+                  <div
+                    className={`p-1.5 rounded-xl shrink-0 ${
+                      isDark ? 'bg-amber-500/20 text-amber-300' : isCleanGreen ? 'bg-amber-100 text-amber-700' : 'bg-amber-100 text-amber-600'
+                    }`}
+                  >
+                    <Star size={14} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold leading-tight">Add a star on GitHub</div>
+                    <div className="text-[11px] opacity-70">If you like Phokus, give it a star!</div>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="opacity-60 shrink-0 ml-2" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

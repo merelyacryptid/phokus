@@ -26,6 +26,7 @@ import {
   formatAuthError
 } from '../utils/firebase';
 import { formatLocalDate } from '../utils/stats';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -62,6 +63,7 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
   const isMatteBlack = theme === 'matte-black';
   const isCleanGreen = theme === 'clean-green';
   const isDark = theme === 'dark-mesh' || isMatteBlack;
+  const dialogRef = useModalAccessibility(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -299,7 +301,12 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
       <div className="absolute inset-0" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-sm rounded-3xl p-6 shadow-2xl transition-all duration-300 ${
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        tabIndex={-1}
+        className={`relative w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${
           isMatteBlack
             ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
             : isDark
@@ -323,14 +330,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                       : 'bg-pink-100 text-pink-600'
               }`}
             >
-              <User size={20} />
+              <User size={20} aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-lg font-bold leading-none">
+              <h3 id="auth-modal-title" className="text-lg font-bold leading-none">
                 {currentUser ? 'Your Profile' : isSignUp ? 'Create Account' : 'Sign In'}
               </h3>
               <div className="flex items-center space-x-1 mt-1">
-                <Cloud size={11} className={isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'} />
+                <Cloud size={11} aria-hidden="true" className={isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'} />
                 <span className={`text-[10px] font-medium ${isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'}`}>
                   {isFirebaseConfigured ? 'Firebase Cloud Auth' : 'Local Auth Mode'}
                 </span>
@@ -338,7 +345,9 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close account modal"
             className={`p-1.5 rounded-lg transition-colors ${
               isMatteBlack
                 ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
@@ -349,7 +358,7 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                     : 'hover:bg-pink-100 text-pink-800'
             }`}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 

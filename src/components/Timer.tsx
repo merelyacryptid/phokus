@@ -1,14 +1,14 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import type { TimerMode, ThemeMode, TimerSettings, Task } from '../types';
-import { 
-  Play, 
-  Pause, 
-  SkipForward, 
-  RotateCcw, 
-  PictureInPicture2, 
-  Check, 
-  Pencil, 
+import {
+  Play,
+  Pause,
+  SkipForward,
+  RotateCcw,
+  PictureInPicture2,
+  Check,
+  Pencil,
   Star,
   Plus,
   Clock,
@@ -123,10 +123,10 @@ export const Timer: React.FC<TimerProps> = React.memo(({
 
   // Base session duration (without temporary +10m extensions)
   const baseTotalSeconds = (
-    mode === 'focus' 
-      ? focusMinutes 
-      : mode === 'shortBreak' 
-        ? settings.shortBreakMinutes 
+    mode === 'focus'
+      ? focusMinutes
+      : mode === 'shortBreak'
+        ? settings.shortBreakMinutes
         : settings.longBreakMinutes
   ) * 60;
 
@@ -194,7 +194,7 @@ export const Timer: React.FC<TimerProps> = React.memo(({
     prevActiveTaskRef.current = activeTask;
 
     const prevDurations = prevSettingsDurationsRef.current;
-    const settingsChanged = 
+    const settingsChanged =
       prevDurations.focus !== settings.focusMinutes ||
       prevDurations.short !== settings.shortBreakMinutes ||
       prevDurations.long !== settings.longBreakMinutes;
@@ -545,7 +545,7 @@ export const Timer: React.FC<TimerProps> = React.memo(({
 
     // If Video PiP is open, close it
     if (document.pictureInPictureElement) {
-      await document.exitPictureInPicture().catch(() => {});
+      await document.exitPictureInPicture().catch(() => { });
       setIsPiPActive(false);
       return;
     }
@@ -677,8 +677,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
       particleCount: 38,
       spread: 60,
       origin: { y: 0.4 },
-      colors: isMatteBlack 
-        ? ['#ffffff', '#e4e4e7', '#a1a1aa', '#71717a'] 
+      colors: isMatteBlack
+        ? ['#ffffff', '#e4e4e7', '#a1a1aa', '#71717a']
         : isCleanGreen
           ? ['#2d5a27', '#6f8f66', '#e2e5ba', '#a3c299']
           : isDark ? ['#f43f5e', '#ec4899', '#fb7185', '#fda4af'] : ['#f43f5e', '#fb7185', '#fda4af']
@@ -709,12 +709,12 @@ export const Timer: React.FC<TimerProps> = React.memo(({
     <div className="flex flex-col items-center justify-center my-auto select-none z-10 transition-all duration-300 hw-accelerated">
       {/* Hidden elements for Video PiP fallback */}
       <canvas ref={canvasRef} className="hidden" />
-      <video 
-        ref={videoRef} 
-        className="hidden" 
-        muted 
-        playsInline 
-        onClick={onTogglePlay} 
+      <video
+        ref={videoRef}
+        className="hidden"
+        muted
+        playsInline
+        onClick={onTogglePlay}
       />
 
       {/* Document Picture-in-Picture Portal with Pause / Resume & +10m controls */}
@@ -765,13 +765,12 @@ export const Timer: React.FC<TimerProps> = React.memo(({
               }}
               placeholder="What do you want to focus on?"
               autoFocus
-              className={`w-full text-center text-lg sm:text-xl font-bold bg-transparent border-b-2 outline-none pb-1 transition-all ${
-                isMatteBlack
+              className={`w-full text-center text-lg sm:text-xl font-bold bg-transparent border-b-2 outline-none pb-1 transition-all ${isMatteBlack
                   ? 'text-white border-white placeholder-neutral-500'
-                  : isDark 
-                    ? 'text-pink-100 border-pink-500 placeholder-pink-400/40' 
+                  : isDark
+                    ? 'text-pink-100 border-pink-500 placeholder-pink-400/40'
                     : 'text-pink-950 border-pink-500 placeholder-pink-900/40'
-              }`}
+                }`}
             />
           </div>
         ) : (
@@ -783,8 +782,9 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                   type="button"
                   onClick={handleMainCheckboxClick}
                   title="Mark active task as done (advances to next task below)"
-                  className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all duration-200 shrink-0 ${
-                    isCompleting
+                  aria-label={`Mark "${activeTask.title}" as done`}
+                  aria-pressed={isCompleting}
+                  className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all duration-200 shrink-0 ${isCompleting
                       ? isMatteBlack
                         ? 'bg-white text-black border border-white shadow-[0_0_10px_rgba(255,255,255,0.6)] scale-105'
                         : isCleanGreen
@@ -799,55 +799,53 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                           : isDark
                             ? 'border-2 border-pink-400/60 hover:border-pink-400 bg-white/5 hover:bg-pink-600/25 shadow-[0_0_10px_rgba(244,63,94,0.3)]'
                             : 'border-2 border-pink-400 hover:border-pink-600 bg-white hover:bg-pink-100/60 shadow-sm'
-                  }`}
+                    }`}
                 >
                   <Check
                     size={16}
-                    className={`stroke-[3] transition-all duration-150 ${
-                      isCompleting
+                    aria-hidden="true"
+                    className={`stroke-[3] transition-all duration-150 ${isCompleting
                         ? isMatteBlack ? 'text-black opacity-100 scale-110' : 'text-white opacity-100 scale-110'
-                        : `${isMatteBlack ? 'text-white' : 'text-pink-400'} opacity-0 group-hover:opacity-100`
-                    }`}
+                        : `${isMatteBlack ? 'text-white' : isCleanGreen ? 'text-[#2d5a27]' : 'text-pink-500'} opacity-0 group-hover:opacity-100`
+                      }`}
                   />
                 </button>
 
                 {/* Editable Task Title */}
-                <div
+                <button
+                  type="button"
                   onClick={startEditing}
                   title="Click to edit task title directly"
-                  className={`flex items-center space-x-2 max-w-[300px] sm:max-w-[380px] truncate py-1 px-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
-                    isCompleting ? 'line-through opacity-50 scale-[0.98]' : ''
-                  } ${
-                    isMatteBlack ? 'hover:bg-white/5' : 'hover:bg-pink-500/10'
-                  }`}
+                  aria-label={`Edit active task: ${activeTask.title}`}
+                  className={`flex items-center space-x-2 max-w-[240px] sm:max-w-[380px] truncate py-1 px-2.5 rounded-xl cursor-pointer transition-all duration-200 ${isCompleting ? 'line-through opacity-50 scale-[0.98]' : ''
+                    } ${isMatteBlack ? 'hover:bg-white/5' : isCleanGreen ? 'hover:bg-emerald-500/10' : 'hover:bg-pink-500/10'
+                    }`}
                 >
                   <span
-                    className={`text-lg sm:text-xl font-bold tracking-tight truncate transition-colors ${
-                      isMatteBlack
+                    className={`text-base sm:text-xl font-bold tracking-tight truncate transition-colors ${isMatteBlack
                         ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]'
                         : isCleanGreen
                           ? 'text-[#142f10] drop-shadow-[0_1px_4px_rgba(255,255,255,0.4)]'
                           : isDark ? 'text-pink-100 drop-shadow-[0_0_10px_rgba(244,63,94,0.3)]' : 'text-pink-950 font-bold'
-                    }`}
+                      }`}
                   >
                     {activeTask.title}
                   </span>
                   {!isCompleting && (
-                    <Pencil size={14} className={`opacity-0 group-hover:opacity-80 transition-opacity ${isMatteBlack ? 'text-neutral-400' : 'text-pink-400'} shrink-0`} />
+                    <Pencil size={14} aria-hidden="true" className={`opacity-0 group-hover:opacity-80 transition-opacity ${isMatteBlack ? 'text-neutral-400' : isCleanGreen ? 'text-emerald-800' : 'text-pink-500'} shrink-0`} />
                   )}
-                </div>
+                </button>
 
                 {/* Estimated Time Badge */}
                 {activeTask.estimatedMinutes && (
                   <span
                     title={`Estimated focus duration: ${activeTask.estimatedMinutes} minutes`}
-                    className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 ${
-                      isMatteBlack
+                    className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 ${isMatteBlack
                         ? 'bg-neutral-800 text-neutral-300 border border-neutral-700'
                         : isDark
                           ? 'bg-pink-500/20 text-pink-200 border border-pink-500/35'
                           : 'bg-pink-100 text-pink-700 border border-pink-300'
-                    }`}
+                      }`}
                   >
                     <Clock size={11} className="stroke-[2.2]" />
                     <span>{activeTask.estimatedMinutes}m</span>
@@ -891,13 +889,12 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                     }}
                     title="Add optional deadline"
                     aria-label="Add deadline to active task"
-                    className={`opacity-0 group-hover:opacity-80 hover:!opacity-100 p-1.5 rounded-xl transition-all shrink-0 ${
-                      isMatteBlack
+                    className={`opacity-0 group-hover:opacity-80 hover:!opacity-100 p-1.5 rounded-xl transition-all shrink-0 ${isMatteBlack
                         ? 'text-neutral-400 hover:text-white hover:bg-white/10'
                         : isDark
                           ? 'text-pink-300/70 hover:text-pink-100 hover:bg-pink-500/15'
                           : 'text-pink-800/60 hover:text-pink-950 hover:bg-pink-200/50'
-                    }`}
+                      }`}
                   >
                     <CalendarPlus size={14} />
                   </button>
@@ -905,20 +902,23 @@ export const Timer: React.FC<TimerProps> = React.memo(({
               </>
             ) : (
               /* When no task is selected yet */
-              <div
+              <button
+                type="button"
                 onClick={startEditing}
                 title="Click to add a task"
-                className={`flex items-center space-x-2 py-1.5 px-4 rounded-xl border border-dashed cursor-pointer transition-all ${
-                  isMatteBlack
-                    ? 'border-neutral-700 hover:border-white bg-white/5 text-neutral-300'
-                    : isDark
-                      ? 'border-pink-500/30 hover:border-pink-400 bg-white/[0.03] text-pink-200/80'
-                      : 'border-pink-300 hover:border-pink-500 bg-pink-50/50 text-pink-900/80'
-                }`}
+                aria-label="Add a focus task"
+                className={`flex items-center space-x-2 py-1.5 px-4 rounded-xl border border-dashed cursor-pointer transition-all ${isMatteBlack
+                    ? 'border-neutral-600 hover:border-white bg-white/5 text-neutral-200'
+                    : isCleanGreen
+                      ? 'border-emerald-700/50 hover:border-emerald-800 bg-white/60 text-emerald-950'
+                      : isDark
+                        ? 'border-pink-500/40 hover:border-pink-400 bg-white/[0.05] text-pink-100'
+                        : 'border-pink-400 hover:border-pink-600 bg-white/60 text-pink-950'
+                  }`}
               >
-                <Plus size={16} className={isMatteBlack ? 'text-white' : 'text-pink-400'} />
-                <span className="text-base font-semibold">What do you want to focus on?</span>
-              </div>
+                <Plus size={16} aria-hidden="true" className={isMatteBlack ? 'text-white' : isCleanGreen ? 'text-emerald-800' : 'text-pink-500'} />
+                <span className="text-sm sm:text-base font-semibold">What do you want to focus on?</span>
+              </button>
             )}
           </div>
         )}
@@ -954,9 +954,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
               }}
               title="Save deadline"
               aria-label="Save deadline"
-              className={`p-1.5 rounded-xl transition-colors ${
-                isMatteBlack ? 'bg-white text-black hover:bg-neutral-200' : 'bg-pink-600 text-white hover:bg-pink-500'
-              }`}
+              className={`p-1.5 rounded-xl transition-colors ${isMatteBlack ? 'bg-white text-black hover:bg-neutral-200' : 'bg-pink-600 text-white hover:bg-pink-500'
+                }`}
             >
               <Check size={13} className="stroke-[2.5]" />
             </button>
@@ -969,9 +968,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                 }}
                 title="Remove deadline"
                 aria-label="Remove deadline"
-                className={`p-1.5 rounded-xl transition-colors ${
-                  isDark ? 'bg-red-500/20 text-red-300 hover:bg-red-500/30' : 'bg-red-100 text-red-600 hover:bg-red-200'
-                }`}
+                className={`p-1.5 rounded-xl transition-colors ${isDark ? 'bg-red-500/20 text-red-300 hover:bg-red-500/30' : 'bg-red-100 text-red-600 hover:bg-red-200'
+                  }`}
               >
                 <Trash2 size={12} />
               </button>
@@ -981,9 +979,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
               onClick={() => setIsEditingDeadline(false)}
               title="Cancel"
               aria-label="Cancel deadline edit"
-              className={`p-1.5 rounded-xl transition-colors ${
-                isDark ? 'hover:bg-white/10 text-neutral-300' : 'hover:bg-pink-100 text-pink-800'
-              }`}
+              className={`p-1.5 rounded-xl transition-colors ${isDark ? 'hover:bg-white/10 text-neutral-300' : 'hover:bg-pink-100 text-pink-800'
+                }`}
             >
               <X size={13} />
             </button>
@@ -994,7 +991,9 @@ export const Timer: React.FC<TimerProps> = React.memo(({
       {/* Mode Tabs: FOCUS, SHORT BREAK, LONG BREAK */}
       <div
         data-tour="timer-setup"
-        className="flex items-center space-x-4 sm:space-x-8 mb-3"
+        role="tablist"
+        aria-label="Timer mode"
+        className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-4 md:gap-8 mb-3"
       >
         {(['focus', 'shortBreak', 'longBreak'] as TimerMode[]).map((m) => {
           const isActive = mode === m;
@@ -1003,24 +1002,26 @@ export const Timer: React.FC<TimerProps> = React.memo(({
           return (
             <button
               key={m}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => onModeChange(m)}
-              className={`text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 py-1.5 px-3.5 rounded-full ${
-                isActive
+              className={`text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 py-1.5 px-3 sm:px-3.5 rounded-full ${isActive
                   ? isMatteBlack
                     ? 'text-black bg-white shadow-[0_0_15px_rgba(255,255,255,0.35)] font-extrabold'
                     : isCleanGreen
-                      ? 'text-[#142f10] bg-white/90 shadow-sm border border-emerald-300/80 font-extrabold'
+                      ? 'text-[#142f10] bg-white/95 shadow-sm border border-emerald-400/80 font-extrabold'
                       : isDark
-                        ? 'text-pink-100 bg-pink-600/30 border border-pink-500/50 shadow-[0_0_15px_rgba(244,63,94,0.3)]'
-                        : 'text-pink-950 bg-white/90 shadow-sm border border-pink-200'
+                        ? 'text-pink-100 bg-pink-600/35 border border-pink-500/50 shadow-[0_0_15px_rgba(244,63,94,0.3)]'
+                        : 'text-pink-950 bg-white/95 shadow-sm border border-pink-200'
                   : isMatteBlack
-                    ? 'text-neutral-500 hover:text-white'
+                    ? 'text-neutral-300 hover:text-white'
                     : isCleanGreen
-                      ? 'text-[#142f10]/60 hover:text-[#142f10]'
+                      ? 'text-[#142f10]/85 hover:text-[#142f10] hover:bg-white/40'
                       : isDark
-                        ? 'text-pink-200/50 hover:text-pink-100'
-                        : 'text-pink-900/50 hover:text-pink-900'
-              }`}
+                        ? 'text-pink-100/80 hover:text-pink-50'
+                        : 'text-[#631531] hover:text-pink-950 hover:bg-white/40'
+                }`}
             >
               {label}
             </button>
@@ -1030,6 +1031,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
 
       {/* Pomodoro Session Cycle Indicator (linked to today's completed focus sessions) */}
       <div
+        role="img"
+        aria-label={`${completedTodayCount} focus ${completedTodayCount === 1 ? 'session' : 'sessions'} completed today`}
         title={`${completedTodayCount} focus ${completedTodayCount === 1 ? 'session' : 'sessions'} completed today`}
         className="flex items-center space-x-2 mb-4"
       >
@@ -1040,8 +1043,8 @@ export const Timer: React.FC<TimerProps> = React.memo(({
               key={idx}
               size={18}
               strokeWidth={2}
-              className={`transition-all duration-300 ${
-                isCompleted
+              aria-hidden="true"
+              className={`transition-all duration-300 ${isCompleted
                   ? isMatteBlack
                     ? 'fill-white text-white filter drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]'
                     : isCleanGreen
@@ -1050,25 +1053,26 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                         ? 'fill-pink-400 text-pink-400 filter drop-shadow-[0_0_8px_rgba(244,63,94,0.7)]'
                         : 'fill-amber-400 text-amber-400 filter drop-shadow'
                   : isMatteBlack
-                    ? 'text-neutral-700 fill-none'
+                    ? 'text-neutral-600 fill-none'
                     : isCleanGreen
-                      ? 'text-[#142f10]/30 fill-none'
+                      ? 'text-[#142f10]/40 fill-none'
                       : isDark
-                        ? 'text-pink-950/60 fill-none'
-                        : 'text-pink-300/40 fill-none'
-              }`}
+                        ? 'text-pink-300/35 fill-none'
+                        : 'text-pink-400/50 fill-none'
+                }`}
             />
           );
         })}
         {completedTodayCount > settings.longBreakInterval && (
           <span
-            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-              isMatteBlack
+            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${isMatteBlack
                 ? 'bg-white/15 text-white border border-white/25'
                 : isDark
                   ? 'bg-pink-500/20 text-pink-200 border border-pink-400/35'
-                  : 'bg-white/80 text-pink-900 border border-pink-200/80 shadow-sm'
-            }`}
+                  : isCleanGreen
+                    ? 'bg-white/90 text-emerald-950 border border-emerald-300/80 shadow-sm'
+                    : 'bg-white/90 text-pink-950 border border-pink-200/80 shadow-sm'
+              }`}
           >
             {completedTodayCount} today
           </span>
@@ -1078,32 +1082,37 @@ export const Timer: React.FC<TimerProps> = React.memo(({
       {/* Main Digital Clock Display: 09:58 */}
       <div className="relative my-1 flex flex-col items-center">
         <h1
-          className={`text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight select-none font-sans transition-all duration-300 ${
-            isMatteBlack
+          aria-label={`Timer ${formattedTime}`}
+          className={`text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight select-none font-sans transition-all duration-300 ${isMatteBlack
               ? 'text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.2)]'
               : isCleanGreen
                 ? 'text-[#142f10] drop-shadow-[0_1px_8px_rgba(255,255,255,0.4)]'
                 : isDark ? 'text-white drop-shadow-[0_0_30px_rgba(244,63,94,0.3)]' : 'text-pink-950 drop-shadow-sm'
-          }`}
+            }`}
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
           {formattedTime}
         </h1>
 
         {/* Minimal Progress Bar under the clock */}
-        <div className={`w-48 sm:w-64 h-1.5 rounded-full mt-2 overflow-hidden ${
-          isMatteBlack ? 'bg-neutral-800' : isCleanGreen ? 'bg-[#55774e]/40' : isDark ? 'bg-pink-950/60' : 'bg-pink-200/60'
-        }`}>
+        <div
+          role="progressbar"
+          aria-label="Session progress"
+          aria-valuenow={Math.round(progressPercent)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className={`w-48 sm:w-64 h-1.5 rounded-full mt-2 overflow-hidden ${isMatteBlack ? 'bg-neutral-800' : isCleanGreen ? 'bg-[#55774e]/40' : isDark ? 'bg-pink-950/60' : 'bg-pink-200/60'
+          }`}
+        >
           <div
-            className={`h-full rounded-full transition-all duration-1000 ${
-              isMatteBlack
+            className={`h-full rounded-full transition-all duration-1000 ${isMatteBlack
                 ? 'bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]'
                 : isCleanGreen
                   ? 'bg-gradient-to-r from-[#2d5a27] via-[#4d7a46] to-[#e2e5ba] shadow-[0_0_10px_rgba(226,229,186,0.6)]'
                   : isDark
                     ? 'bg-gradient-to-r from-pink-500 via-rose-400 to-pink-300 shadow-[0_0_10px_rgba(244,63,94,0.6)]'
                     : 'bg-gradient-to-r from-pink-400 to-rose-500'
-            }`}
+              }`}
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -1111,13 +1120,14 @@ export const Timer: React.FC<TimerProps> = React.memo(({
         {/* Indicator when temporary +10m time has been added to current focus session */}
         {mode === 'focus' && extraFocusMinutes > 0 && (
           <span
-            className={`mt-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide ${
-              isMatteBlack
+            className={`mt-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide ${isMatteBlack
                 ? 'bg-white/15 text-white border border-white/25'
                 : isDark
                   ? 'bg-pink-500/20 text-pink-200 border border-pink-400/35'
-                  : 'bg-white/80 text-pink-900 border border-pink-200/80 shadow-sm'
-            }`}
+                  : isCleanGreen
+                    ? 'bg-white/90 text-emerald-950 border border-emerald-300/80 shadow-sm'
+                    : 'bg-white/90 text-pink-950 border border-pink-200/80 shadow-sm'
+              }`}
           >
             +{extraFocusMinutes}m added to this session
           </span>
@@ -1125,18 +1135,20 @@ export const Timer: React.FC<TimerProps> = React.memo(({
       </div>
 
       {/* Glassmorphic Control Buttons */}
-      <div className="flex items-center space-x-3 sm:space-x-4 mt-8">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-6 sm:mt-8">
         {/* Play / Pause Button */}
         <button
           type="button"
           onClick={onTogglePlay}
           title={isRunning ? "Pause (Space)" : "Start (Space)"}
+          aria-label={isRunning ? "Pause timer" : "Start timer"}
+          aria-pressed={isRunning}
           className={`p-3.5 sm:p-4 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
           {isRunning ? (
-            <Pause size={22} className="stroke-[2.5]" />
+            <Pause size={22} aria-hidden="true" className="stroke-[2.5]" />
           ) : (
-            <Play size={22} className="stroke-[2.5] ml-0.5" />
+            <Play size={22} aria-hidden="true" className="stroke-[2.5] ml-0.5" />
           )}
         </button>
 
@@ -1146,7 +1158,7 @@ export const Timer: React.FC<TimerProps> = React.memo(({
             type="button"
             onClick={handleAddTenMinutes}
             title="Add 10 minutes to current focus session"
-            aria-label="Add 10 minutes to current focus session"
+            aria-label="+10m, add 10 minutes to current focus session"
             className={`px-3.5 h-[50px] sm:h-[54px] rounded-2xl font-bold text-xs sm:text-sm tracking-tight flex items-center justify-center transition-all duration-200 cursor-pointer ${btnClass}`}
           >
             +10m
@@ -1158,9 +1170,10 @@ export const Timer: React.FC<TimerProps> = React.memo(({
           type="button"
           onClick={onSkip}
           title="Skip to next session"
+          aria-label="Skip to next session"
           className={`p-3.5 sm:p-4 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
-          <SkipForward size={22} className="stroke-[2.5]" />
+          <SkipForward size={22} aria-hidden="true" className="stroke-[2.5]" />
         </button>
 
         {/* Reset Button */}
@@ -1168,9 +1181,10 @@ export const Timer: React.FC<TimerProps> = React.memo(({
           type="button"
           onClick={handleResetClick}
           title="Reset timer (R)"
+          aria-label="Reset timer"
           className={`p-3.5 sm:p-4 rounded-2xl transition-all duration-200 ${btnClass}`}
         >
-          <RotateCcw size={22} className="stroke-[2.5]" />
+          <RotateCcw size={22} aria-hidden="true" className="stroke-[2.5]" />
         </button>
 
         {/* Picture-in-Picture Button */}
@@ -1179,17 +1193,18 @@ export const Timer: React.FC<TimerProps> = React.memo(({
           data-tour="pip-button"
           onClick={togglePictureInPicture}
           title="Picture-in-Picture Floating Timer (with Pause & Resume)"
-          className={`p-3.5 sm:p-4 rounded-2xl transition-all duration-200 ${
-            isPiPActive 
+          aria-label={isPiPActive ? "Close Picture-in-Picture timer" : "Open Picture-in-Picture floating timer"}
+          aria-pressed={isPiPActive}
+          className={`p-3.5 sm:p-4 rounded-2xl transition-all duration-200 ${isPiPActive
               ? isMatteBlack
                 ? 'ring-2 ring-white shadow-[0_0_15px_rgba(255,255,255,0.5)]'
                 : isCleanGreen
                   ? 'ring-2 ring-emerald-700 shadow-[0_0_15px_rgba(45,90,39,0.5)]'
-                  : 'ring-2 ring-pink-400 shadow-[0_0_15px_rgba(244,63,94,0.5)]' 
+                  : 'ring-2 ring-pink-400 shadow-[0_0_15px_rgba(244,63,94,0.5)]'
               : ''
-          } ${btnClass}`}
+            } ${btnClass}`}
         >
-          <PictureInPicture2 size={22} className="stroke-[2.5]" />
+          <PictureInPicture2 size={22} aria-hidden="true" className="stroke-[2.5]" />
         </button>
       </div>
     </div>
