@@ -335,8 +335,22 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                 {currentUser ? 'Your Profile' : isSignUp ? 'Create Account' : 'Sign In'}
               </h2>
               <div className="flex items-center space-x-1 mt-1">
-                <Cloud size={11} aria-hidden="true" className={isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'} />
-                <span className={`text-[10px] font-medium ${isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'}`}>
+                <Cloud
+                  size={11}
+                  aria-hidden="true"
+                  className={
+                    isFirebaseConfigured
+                      ? isDark ? 'text-emerald-400' : 'text-emerald-700'
+                      : isDark ? 'text-neutral-400' : 'text-neutral-600'
+                  }
+                />
+                <span
+                  className={`text-[10px] font-medium ${
+                    isFirebaseConfigured
+                      ? isDark ? 'text-emerald-400' : 'text-emerald-700'
+                      : isDark ? 'text-neutral-400' : 'text-neutral-600'
+                  }`}
+                >
                   {isFirebaseConfigured ? 'Firebase Cloud Auth' : 'Local Auth Mode'}
                 </span>
               </div>
@@ -500,7 +514,7 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
             )}
 
             {errorMessage && (
-              <div className="p-2.5 rounded-xl text-xs bg-red-500/10 border border-red-500/30 text-red-400 leading-snug">
+              <div className={`p-2.5 rounded-xl text-xs bg-red-500/10 border border-red-500/30 leading-snug ${isDark ? 'text-red-400' : 'text-red-700'}`}>
                 {errorMessage}
               </div>
             )}
@@ -621,9 +635,10 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-2.5 text-neutral-400 hover:text-neutral-200"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-2.5 text-neutral-500 hover:text-neutral-700"
                   >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                   </button>
                 </div>
               </div>
