@@ -252,9 +252,9 @@ return (
     <div className="flex items-center justify-between mb-3">
       <div className="flex items-center space-x-2">
         <Calendar size={15} className={isDark ? 'text-pink-400' : isCleanGreen ? 'text-emerald-700' : 'text-pink-600'} />
-        <h4 className="text-xs font-bold uppercase tracking-wider">
+        <h3 className="text-xs font-bold uppercase tracking-wider">
           Focus Harvest (Days Focused)
-        </h4>
+        </h3>
       </div>
 
       {/* Live Hover Status or Total Summary */}

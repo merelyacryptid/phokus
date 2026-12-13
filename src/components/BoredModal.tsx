@@ -246,7 +246,7 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
               <Gamepad2 size={22} aria-hidden="true" className="stroke-[2.2]" />
             </div>
             <div>
-              <h3 id="bored-modal-title" className="text-lg sm:text-xl font-bold leading-none">Bored? Brain Break Games</h3>
+              <h2 id="bored-modal-title" className="text-lg sm:text-xl font-bold leading-none">Bored? Brain Break Games</h2>
               <p className={`text-xs mt-1 ${isMatteBlack ? 'text-neutral-400' : isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 Quick fun games & quizzes to relax between study sessions
               </p>
@@ -449,7 +449,7 @@ export const BoredModal: React.FC<BoredModalProps> = React.memo(({
                   <Zap size={28} className="stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-lg font-bold">Reflex Speed Challenge</h4>
+                  <h3 className="text-lg font-bold">Reflex Speed Challenge</h3>
                   <p className={`text-xs mt-1 ${isMatteBlack ? 'text-neutral-400' : isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/60' : 'text-pink-900/60'}`}>
                     Click "Start", wait for the screen to turn <strong className="text-emerald-400">GREEN</strong>, then tap as fast as you can!
                   </p>

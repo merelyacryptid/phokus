@@ -239,7 +239,7 @@ export const BottomBar: React.FC<BottomBarProps> = React.memo(({
             <span className="sr-only">day streak,</span>
           </div>
           <span aria-hidden="true" className="opacity-25">|</span>
-          <div className={`flex items-center space-x-1 ${isMatteBlack ? 'text-white' : isCleanGreen ? 'text-emerald-800' : 'text-pink-500'}`}>
+          <div className={`flex items-center space-x-1 ${isMatteBlack ? 'text-white' : isCleanGreen ? 'text-emerald-800' : isDark ? 'text-pink-300' : 'text-pink-700'}`}>
             <CarrotIcon size={14} level={3} />
             <span className="font-semibold text-xs hidden sm:inline">Stats</span>
             <span className="sr-only sm:hidden">Stats</span>

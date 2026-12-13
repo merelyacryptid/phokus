@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({ theme }) => {
         title="Click to see another encouraging quote"
         aria-label={`Encouraging quote: ${quote}. Click for another quote.`}
         className={`group flex items-center gap-2 min-w-0 max-w-[200px] sm:max-w-md text-right cursor-pointer transition-all duration-300 p-2 rounded-xl ${
-          isMatteBlack ? 'hover:bg-white/5' : isCleanGreen ? 'hover:bg-white/40' : isDark ? 'hover:bg-pink-950/40' : 'hover:bg-white/40'
+          isMatteBlack ? 'hover:bg-white/5' : isCleanGreen ? 'bg-[#f4f7ee]/85 hover:bg-[#f4f7ee] border border-emerald-900/10' : isDark ? 'hover:bg-pink-950/40' : 'hover:bg-white/40'
         }`}
       >
         <span

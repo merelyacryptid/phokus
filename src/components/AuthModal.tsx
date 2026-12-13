@@ -333,9 +333,9 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
               <User size={20} aria-hidden="true" />
             </div>
             <div>
-              <h3 id="auth-modal-title" className="text-lg font-bold leading-none">
+              <h2 id="auth-modal-title" className="text-lg font-bold leading-none">
                 {currentUser ? 'Your Profile' : isSignUp ? 'Create Account' : 'Sign In'}
-              </h3>
+              </h2>
               <div className="flex items-center space-x-1 mt-1">
                 <Cloud size={11} aria-hidden="true" className={isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'} />
                 <span className={`text-[10px] font-medium ${isFirebaseConfigured ? 'text-emerald-400' : 'text-neutral-400'}`}>
@@ -636,9 +636,10 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-2.5 text-neutral-400 hover:text-neutral-200"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-2.5 text-neutral-500 hover:text-neutral-700"
                   >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                   </button>
                 </div>
               </div>

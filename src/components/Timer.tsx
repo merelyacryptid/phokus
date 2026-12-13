@@ -1017,7 +1017,7 @@ export const Timer: React.FC<TimerProps> = React.memo(({
                   : isMatteBlack
                     ? 'text-neutral-300 hover:text-white'
                     : isCleanGreen
-                      ? 'text-[#142f10]/85 hover:text-[#142f10] hover:bg-white/40'
+                      ? 'bg-[#f4f7ee]/75 text-[#142f10] hover:bg-[#f4f7ee]/95'
                       : isDark
                         ? 'text-pink-100/80 hover:text-pink-50'
                         : 'text-[#631531] hover:text-pink-950 hover:bg-white/40'

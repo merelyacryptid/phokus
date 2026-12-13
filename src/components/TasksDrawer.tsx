@@ -272,8 +272,8 @@ const TasksDrawerInner: React.FC<Omit<TasksDrawerProps, 'isOpen'>> = ({
                     : isDark
                       ? 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 hover:border-red-500/50'
                       : isCleanGreen
-                        ? 'bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 hover:border-red-300'
-                        : 'bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 hover:border-red-300'
+                        ? 'bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 hover:border-red-300'
+                        : 'bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 hover:border-red-300'
                   }`}
               >
                 <Trash2 size={13} className="stroke-[2.2]" />
@@ -510,7 +510,7 @@ const TasksDrawerInner: React.FC<Omit<TasksDrawerProps, 'isOpen'>> = ({
                       )}
 
                       {isCurrentFocus && (
-                        <span className={`text-[10px] font-bold uppercase tracking-wider mt-0.5 ${isMatteBlack ? 'text-neutral-300' : isCleanGreen ? 'text-emerald-700' : 'text-pink-400'}`}>
+                        <span className={`text-[10px] font-bold uppercase tracking-wider mt-0.5 ${isMatteBlack ? 'text-neutral-300' : isCleanGreen ? 'text-emerald-700' : isDark ? 'text-pink-300' : 'text-pink-700'}`}>
                           Current Focus
                         </span>
                       )}

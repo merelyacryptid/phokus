@@ -74,7 +74,7 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
               <Flame size={20} aria-hidden="true" className="stroke-[2.5]" />
             </div>
             <div>
-              <h3 id="stats-modal-title" className="text-lg font-bold">Focus Statistics</h3>
+              <h2 id="stats-modal-title" className="text-lg font-bold">Focus Statistics</h2>
               <p className={`text-xs ${isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 {currentUser ? `Account: ${currentUser.name}` : 'Local Guest Session'}
               </p>
@@ -208,7 +208,7 @@ export const StatsModal: React.FC<StatsModalProps> = React.memo(({
           <div className={`p-4 rounded-2xl ${isDark ? 'bg-white/[0.04] border border-pink-500/15' : isCleanGreen ? 'bg-emerald-50/70 border border-emerald-200/70' : 'bg-pink-50/70 border border-pink-100'}`}>
             <div className="flex items-center space-x-2 mb-3">
               <History size={15} className={isDark ? 'text-pink-400' : isCleanGreen ? 'text-emerald-700' : 'text-pink-600'} />
-              <h4 className="text-xs font-bold uppercase tracking-wider">Recent Activity</h4>
+              <h3 className="text-xs font-bold uppercase tracking-wider">Recent Activity</h3>
             </div>
 
             {stats.history.length === 0 ? (

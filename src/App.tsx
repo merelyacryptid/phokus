@@ -682,11 +682,15 @@ export function App() {
   return (
     <div
       className={`min-h-screen w-full flex flex-col justify-between relative overflow-hidden transition-all duration-700 ${
-        theme === 'dark-mesh' || theme === 'matte-black'
-          ? 'text-white'
-          : theme === 'clean-green'
-            ? 'text-emerald-950'
-            : 'text-pink-950'
+        theme === 'matte-black'
+          ? 'bg-[#09090b] text-white'
+          : theme === 'dark-mesh'
+            ? 'bg-[#0a040e] text-white'
+            : theme === 'clean-green'
+              ? 'bg-[#6b8c63] text-emerald-950'
+              : theme === 'light-aura'
+                ? 'bg-white text-pink-950'
+                : 'bg-[#fff0f4] text-pink-950'
       }`}
     >
       {/* Dynamic Smooth Aura Gradient with Film Grain (Matching Images 1 & 2) */}
@@ -696,7 +700,7 @@ export function App() {
       <Header theme={theme} />
 
       {/* Main Center Area: Timer with Checkbox & Editable Active Task */}
-      <main className="flex-1 flex flex-col items-center justify-center px-4 w-full">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 w-full">
         <Timer
           mode={mode}
           isRunning={isRunning}

@@ -117,7 +117,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
               <Headphones size={20} aria-hidden="true" />
             </div>
             <div>
-              <h3 id="ambient-modal-title" className="text-base sm:text-lg font-bold">Focus Audio & Music</h3>
+              <h2 id="ambient-modal-title" className="text-base sm:text-lg font-bold">Focus Audio & Music</h2>
               <p className={`text-xs ${isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'}`}>
                 Ambient noise & curated study playlists
               </p>
@@ -139,11 +139,11 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
         <div className="smooth-scroll-container flex-1 overflow-y-auto space-y-4 pr-1 -mr-1">
           {/* Ambient Sounds Options */}
           <div>
-            <h4 className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${
               isDark ? 'text-pink-300/70' : isCleanGreen ? 'text-emerald-900/70' : 'text-pink-900/70'
             }`}>
               Ambient Nature Sounds
-            </h4>
+            </h3>
 
             <div className="space-y-2">
               {ambientOptions.map((opt) => {
@@ -237,9 +237,9 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = React.memo(({
           <div className={`pt-3 border-t ${isCleanGreen ? 'border-emerald-500/20' : 'border-pink-500/20'}`}>
             <div className="flex items-center space-x-2 mb-2.5">
               <Music size={15} className={isDark ? 'text-pink-400' : isCleanGreen ? 'text-emerald-700' : 'text-pink-600'} />
-              <h4 className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-pink-300' : isCleanGreen ? 'text-emerald-900' : 'text-pink-900'}`}>
+              <h3 className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-pink-300' : isCleanGreen ? 'text-emerald-900' : 'text-pink-900'}`}>
                 sarah's study music recs:
-              </h4>
+              </h3>
             </div>
 
             <div className="space-y-2">
