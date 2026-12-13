@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import type { UserProfile, ThemeMode } from '../types';
-import { 
-  User, 
-  Lock, 
-  Mail, 
-  X, 
-  LogIn, 
-  UserPlus, 
-  LogOut, 
-  Loader2, 
-  Cloud, 
+import {
+  User,
+  Lock,
+  Mail,
+  X,
+  LogIn,
+  UserPlus,
+  LogOut,
+  Loader2,
+  Cloud,
   AlertCircle,
   Eye,
   EyeOff,
@@ -306,29 +306,27 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
-        className={`relative w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${
-          isMatteBlack
-            ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
-            : isDark
-              ? 'bg-[#140a12]/95 border border-pink-500/25 text-white shadow-2xl shadow-pink-950/60'
-              : isCleanGreen
-                ? 'bg-[#f4f7f2]/95 border border-emerald-300/80 text-emerald-950 shadow-2xl shadow-emerald-950/20'
-                : 'bg-white/95 border border-pink-200 text-pink-950 shadow-pink-200/50'
-        }`}
+        className={`relative w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl transition-all duration-300 outline-none ${isMatteBlack
+          ? 'bg-[#0f0f12] border border-neutral-700/80 text-white shadow-2xl shadow-black/95'
+          : isDark
+            ? 'bg-[#140a12]/95 border border-pink-500/25 text-white shadow-2xl shadow-pink-950/60'
+            : isCleanGreen
+              ? 'bg-[#f4f7f2]/95 border border-emerald-300/80 text-emerald-950 shadow-2xl shadow-emerald-950/20'
+              : 'bg-white/95 border border-pink-200 text-pink-950 shadow-pink-200/50'
+          }`}
       >
         {/* Header */}
         <div className={`flex items-center justify-between pb-3 border-b ${isCleanGreen ? 'border-emerald-500/20' : 'border-pink-500/20'} mb-3`}>
           <div className="flex items-center space-x-2.5">
             <div
-              className={`p-2 rounded-xl ${
-                isMatteBlack
-                  ? 'bg-neutral-800 text-neutral-200 border border-neutral-700'
-                  : isDark
-                    ? 'bg-pink-600/20 text-pink-400 border border-pink-500/30'
-                    : isCleanGreen
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-pink-100 text-pink-600'
-              }`}
+              className={`p-2 rounded-xl ${isMatteBlack
+                ? 'bg-neutral-800 text-neutral-200 border border-neutral-700'
+                : isDark
+                  ? 'bg-pink-600/20 text-pink-400 border border-pink-500/30'
+                  : isCleanGreen
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-pink-100 text-pink-600'
+                }`}
             >
               <User size={20} aria-hidden="true" />
             </div>
@@ -348,15 +346,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
             type="button"
             onClick={onClose}
             aria-label="Close account modal"
-            className={`p-1.5 rounded-lg transition-colors ${
-              isMatteBlack
-                ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
-                : isDark
-                  ? 'hover:bg-white/10 text-pink-200/70 hover:text-pink-100'
-                  : isCleanGreen
-                    ? 'hover:bg-emerald-100 text-emerald-800'
-                    : 'hover:bg-pink-100 text-pink-800'
-            }`}
+            className={`p-1.5 rounded-lg transition-colors ${isMatteBlack
+              ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
+              : isDark
+                ? 'hover:bg-white/10 text-pink-200/70 hover:text-pink-100'
+                : isCleanGreen
+                  ? 'hover:bg-emerald-100 text-emerald-800'
+                  : 'hover:bg-pink-100 text-pink-800'
+              }`}
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -365,25 +362,23 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
         {currentUser ? (
           /* Profile view when already signed in */
           <div className="space-y-4">
-            <div className={`p-4 rounded-2xl ${
-              isMatteBlack
-                ? 'bg-neutral-900/60 border border-neutral-800'
-                : isDark
-                  ? 'bg-white/[0.04] border border-pink-500/15'
-                  : isCleanGreen
-                    ? 'bg-emerald-50/80 border border-emerald-200/80'
-                    : 'bg-pink-50 border border-pink-100'
-            }`}>
+            <div className={`p-4 rounded-2xl ${isMatteBlack
+              ? 'bg-neutral-900/60 border border-neutral-800'
+              : isDark
+                ? 'bg-white/[0.04] border border-pink-500/15'
+                : isCleanGreen
+                  ? 'bg-emerald-50/80 border border-emerald-200/80'
+                  : 'bg-pink-50 border border-pink-100'
+              }`}>
               <div className="flex items-center space-x-3">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-lg shrink-0 ${
-                  isMatteBlack
-                    ? 'bg-neutral-800 text-white border border-neutral-700'
-                    : isDark
-                      ? 'bg-pink-600/25 text-pink-300 border border-pink-400/40 shadow-[0_0_10px_rgba(244,63,94,0.3)]'
-                      : isCleanGreen
-                        ? 'bg-emerald-200 text-emerald-900 border border-emerald-300/60 shadow-[0_0_10px_rgba(45,90,39,0.2)]'
-                        : 'bg-pink-200 text-pink-800'
-                }`}>
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-lg shrink-0 ${isMatteBlack
+                  ? 'bg-neutral-800 text-white border border-neutral-700'
+                  : isDark
+                    ? 'bg-pink-600/25 text-pink-300 border border-pink-400/40 shadow-[0_0_10px_rgba(244,63,94,0.3)]'
+                    : isCleanGreen
+                      ? 'bg-emerald-200 text-emerald-900 border border-emerald-300/60 shadow-[0_0_10px_rgba(45,90,39,0.2)]'
+                      : 'bg-pink-200 text-pink-800'
+                  }`}>
                   {(editNickname.trim() ? editNickname : currentUser.name).charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -396,27 +391,25 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                         placeholder="New nickname"
                         autoFocus
                         maxLength={25}
-                        className={`w-full min-w-0 px-2 py-1 text-xs sm:text-sm font-semibold rounded-xl outline-none transition-all ${
-                          isMatteBlack
-                            ? 'bg-neutral-800 text-white border border-neutral-600 focus:border-white'
-                            : isDark
-                              ? 'bg-white/10 text-white border border-pink-500/40 focus:border-pink-400'
-                              : isCleanGreen
-                                ? 'bg-white text-emerald-950 border border-emerald-300 focus:border-emerald-500'
-                                : 'bg-white text-pink-950 border border-pink-300 focus:border-pink-500'
-                        }`}
+                        className={`w-full min-w-0 px-2 py-1 text-xs sm:text-sm font-semibold rounded-xl outline-none transition-all ${isMatteBlack
+                          ? 'bg-neutral-800 text-white border border-neutral-600 focus:border-white'
+                          : isDark
+                            ? 'bg-white/10 text-white border border-pink-500/40 focus:border-pink-400'
+                            : isCleanGreen
+                              ? 'bg-white text-emerald-950 border border-emerald-300 focus:border-emerald-500'
+                              : 'bg-white text-pink-950 border border-pink-300 focus:border-pink-500'
+                          }`}
                       />
                       <button
                         type="submit"
                         disabled={!editNickname.trim() || isSavingNickname}
                         title="Save nickname"
-                        className={`p-1.5 rounded-xl transition-all active:scale-95 shrink-0 ${
-                          isMatteBlack
-                            ? 'bg-white text-black hover:bg-neutral-200'
-                            : isCleanGreen
-                              ? 'bg-emerald-700 text-white hover:bg-emerald-600 shadow-sm'
-                              : 'bg-pink-600 text-white hover:bg-pink-500 shadow-sm'
-                        }`}
+                        className={`p-1.5 rounded-xl transition-all active:scale-95 shrink-0 ${isMatteBlack
+                          ? 'bg-white text-black hover:bg-neutral-200'
+                          : isCleanGreen
+                            ? 'bg-emerald-700 text-white hover:bg-emerald-600 shadow-sm'
+                            : 'bg-pink-600 text-white hover:bg-pink-500 shadow-sm'
+                          }`}
                       >
                         {isSavingNickname ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} className="stroke-[2.5]" />}
                       </button>
@@ -427,13 +420,12 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                           setEditNickname(currentUser.name);
                         }}
                         title="Cancel"
-                        className={`p-1.5 rounded-xl transition-all active:scale-95 shrink-0 ${
-                          isMatteBlack
-                            ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
-                            : isCleanGreen
-                              ? 'hover:bg-emerald-200/60 text-emerald-800 hover:text-emerald-950'
-                              : 'hover:bg-pink-200/60 text-pink-700/70 hover:text-pink-950'
-                        }`}
+                        className={`p-1.5 rounded-xl transition-all active:scale-95 shrink-0 ${isMatteBlack
+                          ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
+                          : isCleanGreen
+                            ? 'hover:bg-emerald-200/60 text-emerald-800 hover:text-emerald-950'
+                            : 'hover:bg-pink-200/60 text-pink-700/70 hover:text-pink-950'
+                          }`}
                       >
                         <X size={13} />
                       </button>
@@ -447,15 +439,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                         type="button"
                         onClick={handleStartEditNickname}
                         title="Edit Nickname"
-                        className={`p-1 rounded-lg transition-colors ${
-                          isMatteBlack
-                            ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
-                            : isDark
-                              ? 'hover:bg-white/10 text-pink-300/70 hover:text-pink-100'
-                              : isCleanGreen
-                                ? 'hover:bg-emerald-200/60 text-emerald-800 hover:text-emerald-950'
-                                : 'hover:bg-pink-200/60 text-pink-700/70 hover:text-pink-950'
-                        }`}
+                        className={`p-1 rounded-lg transition-colors ${isMatteBlack
+                          ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white'
+                          : isDark
+                            ? 'hover:bg-white/10 text-pink-300/70 hover:text-pink-100'
+                            : isCleanGreen
+                              ? 'hover:bg-emerald-200/60 text-emerald-800 hover:text-emerald-950'
+                              : 'hover:bg-pink-200/60 text-pink-700/70 hover:text-pink-950'
+                          }`}
                       >
                         <Pencil size={13} />
                       </button>
@@ -482,11 +473,10 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
             <button
               onClick={handleSignOutClick}
               disabled={isLoading}
-              className={`w-full flex items-center justify-center space-x-2 py-2.5 rounded-2xl font-medium text-sm transition-colors ${
-                isMatteBlack
-                  ? 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
-                  : 'text-rose-400 hover:bg-rose-500/10'
-              }`}
+              className={`w-full flex items-center justify-center space-x-2 py-2.5 rounded-2xl font-medium text-sm transition-colors ${isMatteBlack
+                ? 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
+                : 'text-rose-400 hover:bg-rose-500/10'
+                }`}
             >
               {isLoading ? <Loader2 size={16} className="animate-spin" /> : <LogOut size={16} />}
               <span>Sign Out</span>
@@ -496,13 +486,12 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
           /* Sign In / Sign Up Form */
           <div className="space-y-3.5">
             {!isFirebaseConfigured && (
-              <div className={`p-2.5 rounded-xl text-xs flex items-start space-x-2 ${
-                isMatteBlack
-                  ? 'bg-neutral-800/80 text-neutral-300 border border-neutral-700'
-                  : isDark
-                    ? 'bg-pink-950/40 text-pink-300 border border-pink-500/25'
-                    : 'bg-amber-50 text-amber-900 border border-amber-200'
-              }`}>
+              <div className={`p-2.5 rounded-xl text-xs flex items-start space-x-2 ${isMatteBlack
+                ? 'bg-neutral-800/80 text-neutral-300 border border-neutral-700'
+                : isDark
+                  ? 'bg-pink-950/40 text-pink-300 border border-pink-500/25'
+                  : 'bg-amber-50 text-amber-900 border border-amber-200'
+                }`}>
                 <AlertCircle size={15} className="shrink-0 mt-0.5 text-amber-400" />
                 <p className="leading-tight">
                   Firebase keys not set in <code className="font-mono text-[11px]">.env.local</code>. Running in protected local mode with password verification.
@@ -521,13 +510,12 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isLoading}
-              className={`w-full py-2.5 px-3 rounded-2xl font-medium text-xs transition-all flex items-center justify-center space-x-2.5 border active:scale-95 ${
-                isMatteBlack
-                  ? 'bg-neutral-900 hover:bg-neutral-800 border-neutral-700 text-white'
-                  : isDark
-                    ? 'bg-white/10 hover:bg-white/15 border-white/20 text-white'
-                    : 'bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-800 shadow-sm'
-              }`}
+              className={`w-full py-2.5 px-3 rounded-2xl font-medium text-xs transition-all flex items-center justify-center space-x-2.5 border active:scale-95 ${isMatteBlack
+                ? 'bg-neutral-900 hover:bg-neutral-800 border-neutral-700 text-white'
+                : isDark
+                  ? 'bg-white/10 hover:bg-white/15 border-white/20 text-white'
+                  : 'bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-800 shadow-sm'
+                }`}
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -572,15 +560,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Bunny Learner"
-                      className={`w-full pl-9 pr-3 py-2 rounded-xl text-sm outline-none transition-all ${
-                        isMatteBlack
-                          ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
-                          : isDark
-                            ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
-                            : isCleanGreen
-                              ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
-                              : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
-                      }`}
+                      className={`w-full pl-9 pr-3 py-2 rounded-xl text-sm outline-none transition-all ${isMatteBlack
+                        ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
+                        : isDark
+                          ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
+                          : isCleanGreen
+                            ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
+                            : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
+                        }`}
                     />
                   </div>
                 </div>
@@ -598,15 +585,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="focus@phokus.study"
-                    className={`w-full pl-9 pr-3 py-2 rounded-xl text-sm outline-none transition-all ${
-                      isMatteBlack
-                        ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
-                        : isDark
-                          ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
-                          : isCleanGreen
-                            ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
-                            : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
-                    }`}
+                    className={`w-full pl-9 pr-3 py-2 rounded-xl text-sm outline-none transition-all ${isMatteBlack
+                      ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
+                      : isDark
+                        ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
+                        : isCleanGreen
+                          ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
+                          : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
+                      }`}
                   />
                 </div>
               </div>
@@ -623,23 +609,21 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className={`w-full pl-9 pr-10 py-2 rounded-xl text-sm outline-none transition-all ${
-                      isMatteBlack
-                        ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
-                        : isDark
-                          ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
-                          : isCleanGreen
-                            ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
-                            : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
-                    }`}
+                    className={`w-full pl-9 pr-10 py-2 rounded-xl text-sm outline-none transition-all ${isMatteBlack
+                      ? 'bg-neutral-900 text-white placeholder-neutral-500 border border-neutral-700 focus:border-white'
+                      : isDark
+                        ? 'bg-white/[0.06] text-pink-100 placeholder-pink-300/30 border border-pink-500/25 focus:border-pink-500'
+                        : isCleanGreen
+                          ? 'bg-emerald-50/70 text-emerald-950 placeholder-emerald-900/40 border border-emerald-200 focus:border-emerald-500'
+                          : 'bg-pink-50 text-pink-950 placeholder-pink-900/40 border border-pink-200 focus:border-pink-500'
+                      }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-2.5 text-neutral-500 hover:text-neutral-700"
+                    className="absolute right-3 top-2.5 text-neutral-400 hover:text-neutral-200"
                   >
-                    {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
               </div>
@@ -647,13 +631,12 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-2.5 rounded-2xl font-semibold text-sm transition-all flex items-center justify-center space-x-2 shadow-sm ${
-                  isMatteBlack
-                    ? 'bg-white hover:bg-neutral-200 text-black shadow-[0_0_12px_rgba(255,255,255,0.25)]'
-                    : isCleanGreen
-                      ? 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-[0_0_12px_rgba(45,90,39,0.35)]'
-                      : 'bg-pink-600 hover:bg-pink-500 text-white shadow-[0_0_12px_rgba(244,63,94,0.35)]'
-                }`}
+                className={`w-full py-2.5 rounded-2xl font-semibold text-sm transition-all flex items-center justify-center space-x-2 shadow-sm ${isMatteBlack
+                  ? 'bg-white hover:bg-neutral-200 text-black shadow-[0_0_12px_rgba(255,255,255,0.25)]'
+                  : isCleanGreen
+                    ? 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-[0_0_12px_rgba(45,90,39,0.35)]'
+                    : 'bg-pink-600 hover:bg-pink-500 text-white shadow-[0_0_12px_rgba(244,63,94,0.35)]'
+                  }`}
               >
                 {isLoading ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -672,15 +655,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
                     setIsSignUp(!isSignUp);
                     setErrorMessage('');
                   }}
-                  className={`text-xs underline font-medium ${
-                    isMatteBlack
-                      ? 'text-neutral-300 hover:text-white'
-                      : isDark
-                        ? 'text-pink-300 hover:text-pink-100'
-                        : isCleanGreen
-                          ? 'text-emerald-700 hover:text-emerald-950'
-                          : 'text-pink-700 hover:text-pink-950'
-                  }`}
+                  className={`text-xs underline font-medium ${isMatteBlack
+                    ? 'text-neutral-300 hover:text-white'
+                    : isDark
+                      ? 'text-pink-300 hover:text-pink-100'
+                      : isCleanGreen
+                        ? 'text-emerald-700 hover:text-emerald-950'
+                        : 'text-pink-700 hover:text-pink-950'
+                    }`}
                 >
                   {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}
                 </button>
@@ -697,15 +679,14 @@ export const AuthModal: React.FC<AuthModalProps> = React.memo(({
               <button
                 type="button"
                 onClick={handleDemoSignIn}
-                className={`w-full py-2 rounded-xl text-xs font-medium transition-colors ${
-                  isMatteBlack
-                    ? 'bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300'
-                    : isDark
-                      ? 'bg-white/[0.06] hover:bg-white/10 text-pink-200'
-                      : isCleanGreen
-                        ? 'bg-emerald-100/70 hover:bg-emerald-100 text-emerald-950'
-                        : 'bg-pink-100/70 hover:bg-pink-100 text-pink-900'
-                }`}
+                className={`w-full py-2 rounded-xl text-xs font-medium transition-colors ${isMatteBlack
+                  ? 'bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300'
+                  : isDark
+                    ? 'bg-white/[0.06] hover:bg-white/10 text-pink-200'
+                    : isCleanGreen
+                      ? 'bg-emerald-100/70 hover:bg-emerald-100 text-emerald-950'
+                      : 'bg-pink-100/70 hover:bg-pink-100 text-pink-900'
+                  }`}
               >
                 Load Demo Stats & Profile
               </button>
